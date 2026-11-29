@@ -42,9 +42,9 @@ build_debug:
 
 burn: download
 
-burn_to_flash: download_to_flash
+burn_flash: download_to_flash
 
-burn_to_ram: download_to_ram
+burn_ram: download_to_ram
 
 download: download_to_flash
 
@@ -116,5 +116,8 @@ endif
 #
 # >>> 2026-10-18, Man Hung-Coeng <udc577@126.com>:
 #   01. Optimize download_to_{flash,ram} to make them more general and robust.
+#
+# >>> 2026-11-29, Man Hung-Coeng <udc577@126.com>:
+#   01. Rename burn_to_{flash,ram} to  burn_{flash,ram}.
 #
 

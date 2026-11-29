@@ -7,7 +7,7 @@
 # All rights reserved.
 #
 
-.PHONY: all prepare distclean dependencies
+.PHONY: all prepare distclean dependencies tarball
 
 # FIXME: Choose the right CPU series.
 CPU_SERIES ?= stm32f1x
@@ -54,3 +54,7 @@ dependencies:
 		[ -s $${i}/[Mm]akefile ] || continue; \
 		${MAKE} -C $${i} $(filter all prepare distclean, ${MAKECMDGOALS}); \
 	done
+
+tarball:
+	@PROJECT_NAME=$$(basename $$(realpath $${PWD})); \
+	cd .. && tar --exclude-vcs-ignores --exclude=.git --exclude=.svn -zcvf $${PROJECT_NAME}.tar.gz $${PROJECT_NAME}

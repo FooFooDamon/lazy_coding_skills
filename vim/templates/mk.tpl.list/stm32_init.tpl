@@ -21,7 +21,9 @@ all: ../${GEN_FILE}
 	@if [ ! -e $@ ]; then \
 		( \
 			echo "/*"; \
-			echo " * Automatically-generated file. Do not edit!"; \
+			echo " * Automatically-generated file."; \
+			echo " *"; \
+			echo " * Note that some items are allowed to modified, while others aren't!"; \
 			echo " */"; \
 			echo ""; \
 			echo "#ifndef __GENERATED_H__"; \
